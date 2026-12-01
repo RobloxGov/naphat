@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Record | Naphat</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #ff6600;
+    --primary-dark: #e65c00;
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --text: #242424;
+    --muted: #777;
+    --border: #e5e5e5;
+    --green: #16834a;
+    --blue: #2875bd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 30px 16px;
+}
+
+.wrapper {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+header .eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 5px 0;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.panel {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.04);
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.section-title h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.section-title span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #fff2e9;
+    color: #bd4b00;
+    font-weight: 500;
+    font-size: 13px;
+    text-align: left;
+    padding: 12px;
+}
+
+td {
+    border-bottom: 1px solid var(--border);
+    padding: 11px 12px;
+    font-size: 13px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.code {
+    color: #777;
+    font-size: 12px;
+    font-family: monospace;
+}
+
+.subject {
+    font-weight: 400;
+}
+
+.credit {
+    text-align: center;
+}
+
+.grade-cell {
+    width: 150px;
+}
+
+select {
+    font-family: 'Kanit', sans-serif;
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--primary);
+}
+
+.fixed-grade {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 48px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: #e9f7ef;
+    color: var(--green);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.fixed-grade.su {
+    background: #eaf3ff;
+    color: var(--blue);
+}
+
+.status {
+    color: var(--muted);
+    font-size: 10px;
+    display: block;
+    margin-top: 3px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.stat h3 {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin: 0 0 8px;
+}
+
+.stat p {
+    font-size: 25px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--primary);
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.gpa-card {
+    background: #fff4eb;
+    border-color: #ffd9c2;
+}
+
+.gpa-card p {
+    font-size: 32px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.reset {
+    background: #eee;
+    color: #555;
+}
+
+.calculate {
+    background: var(--primary);
+    color: white;
+}
+
+.calculate:hover {
+    background: var(--primary-dark);
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+@media(max-width:750px) {
+    body {
+        padding: 18px 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat:last-child {
+        grid-column: span 2;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<header>
+    <div class="eyebrow">PERSONAL ACADEMIC RECORD</div>
+    <h1>ระบบบันทึกและคำนวณผลการเรียน</h1>
+    <div class="subtitle">
+        Undergraduate Academic Record | Academic Year 1–2
+    </div>
+</header>
+
+<div class="panel">
+
+    <div class="section-title">
+        <h2>Academic Summary</h2>
+        <span>คำนวณผลการเรียนสะสม</span>
+    </div>
+
+    <div class="summary">
+
+        <div class="stat">
+            <h3>CA</h3>
+            <p id="ca">0</p>
+            <small>หน่วยกิตที่มีผลการเรียน</small>
+        </div>
+
+        <div class="stat">
+            <h3>CP</h3>
+            <p id="cp">0</p>
+            <small>หน่วยกิตที่ผ่าน</small>
+        </div>
+
+        <div class="stat">
+            <h3>CD</h3>
+            <p id="cd">0</p>
+            <small>หน่วยกิตที่ไม่ผ่าน</small>
+        </div>
+
+        <div class="stat">
+            <h3>GP</h3>
+            <p id="gp">0.00</p>
+            <small>คะแนนคุณภาพรวม</small>
+        </div>
+
+        <div class="stat gpa-card">
+            <h3>GPA</h3>
+            <p id="gpa">0.00</p>
+            <small>Grade Point Average</small>
+        </div>
+
+    </div>
+
+    <div class="legend">
+        <span>
+            <i class="dot" style="background:#16834a"></i>
+            เกรดที่กำหนดไว้แล้ว
+        </span>
+        <span>
+            <i class="dot" style="background:#2875bd"></i>
+            เกรด S/U
+        </span>
+        <span>
+            <i class="dot" style="background:#ddd"></i>
+            เกรดที่ยังไม่ทราบ
+        </span>
+    </div>
+
+</div>
+
+<div id="subjects"></div>
+
+<div class="actions">
+    <button class="reset" onclick="resetGrades()">
+        ล้างเกรดที่เลือก
+    </button>
+
+    <button class="calculate" onclick="calculateGrades()">
+        คำนวณผลการเรียน
+    </button>
+</div>
+
+<div class="panel">
+    <div class="section-title">
+        <h2>หมายเหตุ</h2>
+    </div>
+
+    <p style="font-size:13px;color:#666;line-height:2;margin:0">
+        <b>A – F</b> : ระบบเกรดตัวเลข 4.00 – 0.00<br>
+        <b>S</b> : ผ่าน (ไม่นำไปคำนวณ GPA)<br>
+        <b>U</b> : ไม่ผ่าน (ไม่นำไปคำนวณ GPA)<br>
+        <b>I</b> : ไม่สมบูรณ์ (ยังไม่คิด GPA และนับเป็น CD)<br>
+        <b>W</b> : ถอนรายวิชา (ไม่นับหน่วยกิตและ GPA)
+    </p>
+</div>
+
+<footer>
+    NAPHAT DEV | PERSONAL ACADEMIC RECORD
+</footer>
+
+</div>
+
+<script>
+
+// ========================================
+// SUBJECT DATABASE
+// ========================================
+
+// mode: numeric = A-F
+// mode: su      = S/U
+
+const semesters = [
+
+{
+    title: "YEAR 1 — SEMESTER 1",
+    subjects: [
+
+        ["1006001","ENGINEERING MATHEMATICS 1",3,"A","numeric"],
+        ["1006010","ENGINEERING MECHANICS",3,"A","numeric"],
+        ["1006012","COMPUTER PROGRAMMING",3,"A","numeric"],
+        ["1006015","ENGINEERING DRAWING",3,"A","numeric"],
+        ["1006020","GENERAL PHYSICS 1",3,"C+","numeric"],
+        ["1006021","GENERAL PHYSICS LABORATORY 1",1,"B+","numeric"],
+        ["1006024","GENERAL CHEMISTRY",3,"B","numeric"],
+        ["90641007","DIGITAL CITIZEN",3,"S","su"],
+        ["90641008","INTRODUCTION TO ENGLISH COMMUNICATION SKILLS",0,"S","su"],
+        ["90642036","PRE-ACTIVITIES FOR ENGINEERS",1,"B+","numeric"]
+
+    ]
+},
+
+{
+    title: "YEAR 1 — SEMESTER 2",
+    subjects: [
+
+        ["1006002","ENGINEERING MATHEMATICS 2",3,"A","numeric"],
+        ["1006011","ENGINEERING MATERIALS",3,"B","numeric"],
+        ["1006022","GENERAL PHYSICS 2",3,"C+","numeric"],
+        ["1006023","GENERAL PHYSICS LABORATORY 2",1,"A","numeric"],
+        ["1006025","GENERAL CHEMISTRY LABORATORY",1,"A","numeric"],
+        ["90641004","TEAM-PROJECT 1",1,"S","su"],
+        ["90642118","APPLICATION SOFTWARE FOR BUSINESS",2,"A","numeric"],
+        ["","GENED 90 — OTHER SUBJECT (1 CREDIT)",1,"","su"],
+        ["","GENED 90 — OTHER SUBJECT (2 CREDITS)",2,"","su"],
+        ["","GENED 90 — OTHER SUBJECT (3 CREDITS)",3,"","su"],
+        ["","OTHER GENERAL EDUCATION (3 CREDITS)",3,"","numeric"]
+
+    ]
+},
+
+{
+    title: "YEAR 2 — SEMESTER 1",
+    subjects: [
+
+        ["1006003","ENGINEERING MATHEMATICS 3",3,"A","numeric"],
+        ["01156231","THERMODYNAMICS",3,"","numeric"],
+        ["01156232","FLUID MECHANICS",3,"A","numeric"],
+        ["01156233","MECHANICS OF MATERIALS",3,"A","numeric"],
+        ["01156236","COMPUTER-AIDED DESIGN AND RAPID PROTOTYPING TECHNOLOGY",2,"A","numeric"],
+        ["01156237","MANUFACTURING PROCESSES",3,"A","numeric"],
+        ["180275983","INTERCULTURAL COMMUNICATION SKILLS IN ENGLISH 1",3,"S","su"],
+        ["","GENED 90 — OTHER SUBJECT (1 CREDIT)",1,"","su"],
+        ["","GENED 90 — OTHER SUBJECT (2 CREDITS)",2,"","su"],
+        ["","GENED 90 — OTHER SUBJECT (3 CREDITS)",3,"","su"],
+        ["","OTHER SUBJECT (3 CREDITS)",3,"","numeric"],
+        ["","OTHER SUBJECT (3 CREDITS)",3,"","numeric"]
+
+    ]
+}
+
+];
+
+// ========================================
+// GRADE OPTIONS
+// ========================================
+
+const numericGrades = [
+    ["","-- เลือกเกรด --"],
+    ["4","A"],
+    ["3.5","B+"],
+    ["3","B"],
+    ["2.5","C+"],
+    ["2","C"],
+    ["1.5","D+"],
+    ["1","D"],
+    ["0","F"],
+    ["I","I"],
+    ["W","W"]
+];
+
+const suGrades = [
+    ["","-- เลือกเกรด --"],
+    ["S","S"],
+    ["U","U"],
+    ["I","I"],
+    ["W","W"]
+];
+
+const storageKey = "naphat_academic_record_v1";
+
+// ========================================
+// LOAD SAVED DATA
+// ========================================
+
+function loadSaved() {
+    try {
+        return JSON.parse(localStorage.getItem(storageKey)) || {};
+    } catch {
+        return {};
+    }
+}
+
+let savedGrades = loadSaved();
+
+// ========================================
+// RENDER SUBJECTS
+// ========================================
+
+function renderSubjects() {
+
+    const container = document.getElementById("subjects");
+
+    container.innerHTML = "";
+
+    semesters.forEach((semester, semesterIndex) => {
+
+        let html = `
+        <div class="panel">
+
+            <div class="section-title">
+                <h2>${semester.title}</h2>
+                <span>${semester.subjects.length} subjects</span>
+            </div>
+
+            <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>รหัสวิชา</th>
+                        <th>รายวิชา</th>
+                        <th style="text-align:center">หน่วยกิต</th>
+                        <th>เกรด</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        semester.subjects.forEach((subject, subjectIndex) => {
+
+            const [code,name,credits,fixedGrade,mode] = subject;
+
+            const id = `${semesterIndex}_${subjectIndex}`;
+
+            // ถ้ามีเกรดกำหนดไว้ ใช้เกรดนั้นเสมอ
+            // ถ้ายังไม่ทราบ ให้อ่านจาก localStorage
+
+            const isFixed = fixedGrade !== "";
+
+            const currentGrade = isFixed
+                ? fixedGrade
+                : (savedGrades[id] || "");
+
+            let gradeHTML = "";
+
+            if (isFixed) {
+
+                gradeHTML = `
+                    <span class="fixed-grade ${mode === 'su' ? 'su' : ''}">
+                        ${fixedGrade}
+                    </span>
+                    <span class="status">FIXED</span>
+                `;
+
+            } else {
+
+                const options = mode === "su"
+                    ? suGrades
+                    : numericGrades;
+
+                gradeHTML = `
+                    <select
+                        data-id="${id}"
+                        data-mode="${mode}"
+                        onchange="updateGrade(this)"
+                    >
+                        ${options.map(([value,label]) => `
+                            <option
+                                value="${value}"
+                                ${currentGrade === value ? "selected" : ""}
+                            >${label}</option>
+                        `).join("")}
+                    </select>
+                    <span class="status">EDITABLE</span>
+                `;
+
+            }
+
+            html += `
+                <tr>
+                    <td class="code">${code || "—"}</td>
+                    <td class="subject">${name}</td>
+                    <td class="credit">${credits}</td>
+                    <td class="grade-cell">${gradeHTML}</td>
+                </tr>
+            `;
+
+        });
+
+        html += `
+                </tbody>
+            </table>
+            </div>
+        </div>
+        `;
+
+        container.innerHTML += html;
+
+    });
+
+}
+
+// ========================================
+// UPDATE GRADE
+// ========================================
+
+function updateGrade(select) {
+
+    const id = select.dataset.id;
+
+    savedGrades[id] = select.value;
+
+    if (select.value === "") {
+        delete savedGrades[id];
+    }
+
+    localStorage.setItem(storageKey, JSON.stringify(savedGrades));
+
+    calculateGrades();
+}
+
+// ========================================
+// CALCULATE GPA
+// ========================================
+
+function calculateGrades() {
+
+    let CA = 0;
+    let CP = 0;
+    let CD = 0;
+    let GP = 0;
+    let GPA_Credits = 0;
+
+    semesters.forEach((semester, semesterIndex) => {
+
+        semester.subjects.forEach((subject, subjectIndex) => {
+
+            const [code,name,credits,fixedGrade,mode] = subject;
+
+            const id = `${semesterIndex}_${subjectIndex}`;
+
+            const grade = fixedGrade || savedGrades[id] || "";
+
+            // ยังไม่มีผลการเรียน หรือถอนวิชา
+            if (grade === "" || grade === "W") return;
+
+            // CA
+            CA += credits;
+
+            // ระบบ S/U
+            if (mode === "su") {
+
+                if (grade === "S") {
+                    CP += credits;
+                }
+
+                else if (grade === "U" || grade === "I") {
+                    CD += credits;
+                }
+
+                return;
+            }
+
+            // เกรด I
+            if (grade === "I") {
+                CD += credits;
+                return;
+            }
+
+            // ระบบตัวเลข
+            const point = Number(grade);
+
+            if (!Number.isFinite(point)) return;
+
+            GP += point * credits;
+            GPA_Credits += credits;
+
+            if (point > 0) {
+                CP += credits;
+            } else {
+                CD += credits;
+            }
+
+        });
+
+    });
+
+    const GPA = GPA_Credits > 0
+        ? GP / GPA_Credits
+        : 0;
+
+    document.getElementById("ca").textContent = CA;
+    document.getElementById("cp").textContent = CP;
+    document.getElementById("cd").textContent = CD;
+    document.getElementById("gp").textContent = GP.toFixed(2);
+    document.getElementById("gpa").textContent = GPA.toFixed(2);
+
+}
+
+// ========================================
+// RESET EDITABLE GRADES
+// ========================================
+
+function resetGrades() {
+
+    if (!confirm("ต้องการล้างเกรดที่เลือกทั้งหมดหรือไม่?")) {
+        return;
+    }
+
+    // ล้างเฉพาะเกรดที่ผู้ใช้เลือก
+    // เกรด FIXED จะไม่ถูกเปลี่ยนแปลง
+
+    savedGrades = {};
+
+    localStorage.removeItem(storageKey);
+
+    renderSubjects();
+    calculateGrades();
+
+}
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+renderSubjects();
+calculateGrades();
+
+</script>
+
+</body>
+</html>
